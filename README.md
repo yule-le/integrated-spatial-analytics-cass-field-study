@@ -18,6 +18,7 @@ Field investigations often collect multiple spatial data types that are useful o
 - Compared interpolation approaches for temperature surface generation using field observations
 - Built a drone-image land-cover classification workflow and compared pixel-based and object-based methods
 - Selected supervised object-based classification with SVM as the preferred final mapping approach
+- Applied raster-based post-processing to correct systematic classification errors in the final map
 
 ## Analytical Workflows
 
@@ -47,7 +48,7 @@ This workflow classified drone imagery into interpretable land-cover classes acr
 
 ## Example Outputs & Insights
 
-### GPS Trajectory Quality and Route Consistency
+### GPS Logging Consistency
 
 ![GPS trajectories colored by time delta](images/gps-time-delta-trajectories.png)
 
@@ -58,6 +59,18 @@ A figure from the report showing how time delta changes the apparent geometry of
 **Key Insight**
 
 Movement data quality varied substantially by device and logging interval, so timing diagnostics and duplicate-track screening were necessary before interpreting route behavior. The clearest issues were unstable time deltas in trajectories `C` and `H`, and near-duplicate paths in trajectories `B` and `D`.
+
+### GPS Data Quality Screening
+
+![Duplicate trajectory comparison for B and D](images/gps-duplicate-b-vs-d.png)
+
+**What It Shows**
+
+A direct comparison of trajectories `B` and `D`, which share the same temporal resolution and follow nearly identical spatial paths across the field trip.
+
+**Key Insight**
+
+Temporal resolution matching and spatial overlap analysis identified duplicate trajectory candidates before downstream movement analysis. Among the candidate pairs, `B` and `D` were the clearest example of likely duplicated records.
 
 ### Soil Temperature Interpolation Comparison
 
@@ -73,7 +86,19 @@ The two interpolation maps produced from field temperature observations. The rep
 
 Interpolation choice materially changed the surface behavior. `IDW` outperformed `Natural Neighbor` in both `MAE` (`1.9700` vs `2.2938`) and `RMSE` (`2.7985` vs `3.3703`), while also supporting full boundary coverage beyond the convex hull of sample points.
 
-### Drone Imagery Classification Workflow
+### Method Selection: Pixel vs Object-Based Classification
+
+![Comparison of object-based and pixel-based classification](images/classification-pixel-vs-object.png)
+
+**What It Shows**
+
+A direct method comparison from the report, showing the difference between object-based classification and pixel-based classification on the same high-resolution drone imagery.
+
+**Key Insight**
+
+Object-based classification produced more spatially coherent land-cover patches and substantially reduced the salt-and-pepper noise visible in pixel-level classification, which motivated its selection for the final workflow.
+
+### Final Landcover Classification
 
 ![Cass landcover classification map](images/cass-landcover-classification.png)
 
@@ -84,6 +109,18 @@ The final land-cover classification map derived from the Cass drone image, showi
 **Key Insight**
 
 For ultra-high-resolution imagery, object-based classification produced more spatially coherent land-cover patches than pixel-based classification. The final workflow used supervised `SVM` classification because the dataset was small and spectrally rich, and then applied post-processing to correct visible spectral confusions.
+
+### Classification Refinement
+
+![Raw vs post-processed landcover classification](images/classification-raw-vs-postprocessed.png)
+
+**What It Shows**
+
+A before-and-after comparison of the classification map, contrasting the raw output with the post-processed result after raster-based correction.
+
+**Key Insight**
+
+Raster-based post-processing was used to correct systematic spectral confusions between roads, bare soil, shadows, and water bodies, improving map coherence and reducing obvious misclassification artifacts.
 
 ## Workflow
 
