@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680">
+  <rect width="1200" height="680" fill="#f7f4ef"/>
+  <text x="60" y="70" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="700" fill="#40301f">Drone Imagery Classification Workflow</text>
+  <text x="60" y="110" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#685948">The remote-sensing workflow focused on turning one high-resolution drone image into a cleaner land-cover map for the Cass field site.</text>
+
+  <rect x="60" y="160" width="320" height="340" rx="22" fill="#ffffff" stroke="#ddd7cd"/>
+  <text x="90" y="205" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" fill="#684728">Input Conditions</text>
+  <text x="90" y="250" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#4b4137">• One drone image available</text>
+  <text x="90" y="285" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#4b4137">• Ultra-high spatial resolution</text>
+  <text x="90" y="320" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#4b4137">• Multiple spectral bands retained</text>
+  <text x="90" y="355" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#4b4137">• Limited training samples</text>
+  <text x="90" y="410" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#6b655d">Implication: the workflow needed to be robust to small training sets while still preserving fine-grained spatial structure.</text>
+
+  <rect x="440" y="160" width="320" height="340" rx="22" fill="#ffffff" stroke="#ddd7cd"/>
+  <text x="470" y="205" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" fill="#684728">Method Comparison</text>
+  <text x="470" y="250" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#4b4137">Pixel-based classification</text>
+  <text x="495" y="282" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#4b4137">• More fragmented output</text>
+  <text x="495" y="312" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#4b4137">• Visible salt-and-pepper noise</text>
+  <text x="470" y="362" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#4b4137">Object-based classification</text>
+  <text x="495" y="394" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#4b4137">• Cleaner spatial patches</text>
+  <text x="495" y="424" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#4b4137">• Better aligned with high-res imagery</text>
+
+  <rect x="820" y="160" width="320" height="340" rx="22" fill="#ffffff" stroke="#ddd7cd"/>
+  <text x="850" y="205" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" fill="#684728">Final Workflow</text>
+  <text x="850" y="250" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#4b4137">Classifier: Supervised SVM</text>
+  <text x="850" y="285" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#4b4137">Reasons for selection</text>
+  <text x="875" y="317" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#4b4137">• Strong with small training sets</text>
+  <text x="875" y="347" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#4b4137">• Handles high-dimensional imagery well</text>
+  <text x="875" y="377" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#4b4137">• Kept all spectral bands in use</text>
+  <text x="850" y="427" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#4b4137">Post-processing focus</text>
+  <text x="875" y="459" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#4b4137">• Grassland vs houses</text>
+  <text x="875" y="489" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#4b4137">• Bare land vs roads</text>
+  <text x="875" y="519" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#4b4137">• House shadows vs waterbody</text>
+
+  <rect x="60" y="550" width="1080" height="70" rx="16" fill="#40301f"/>
+  <text x="90" y="592" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#ffffff">Key finding: object-based supervised classification produced the most interpretable land-cover result, and targeted raster post-processing corrected the most obvious spectral confusions.</text>
+</svg>

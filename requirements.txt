@@ -1,0 +1,8 @@
+geopandas
+gpxpy
+matplotlib
+movingpandas
+numpy
+pandas
+rasterio
+scikit-learn
