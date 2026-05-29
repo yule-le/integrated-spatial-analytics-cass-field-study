@@ -23,61 +23,33 @@ Field investigations often collect multiple spatial data types that are useful o
 
 ### 1. GPS Trajectory Analysis
 
-The movement-analysis workflow focused on cleaning and summarizing GPX tracks collected during the Cass field trip. From the report, this included trajectory timing, distances, stop detection, elevation summaries, time-delta variation, and checking for potentially duplicated tracks.
+![GPS trajectories colored by time delta](images/gps-time-delta-workflow.png)
 
-Key technical elements:
+This workflow used GPX tracks from the Cass field trip to evaluate route quality before interpretation.
 
-- GPX import and timestamp handling
-- Comparison of recording resolutions across devices
-- Trajectory summary statistics
-- Maximum elevation extraction
-- Stop detection outside Cass Station
-- Time-delta variability analysis
-- Duplicate-trajectory screening through temporal and spatial comparison
-
-Representative findings:
-
-- `10` GPS trajectories were analyzed
-- `49` stops were detected across the dataset
-- GPX files `A`, `C`, and `E` showed no eligible stops under the detection rules
-- The longest stop outside Cass Station occurred in trajectory `J` with a duration of `2723 s`
-- Trajectories `C` and `H` showed the most unstable time intervals
-- Trajectories `B` and `D` were flagged as potentially duplicated due to matching temporal resolution and overlapping paths
+- Processed `10` trajectories for timing, distance, elevation, and stop summaries
+- Detected `49` stops and identified the longest stop outside Cass Station in trajectory `J` at `2723 s`
+- Used time-delta diagnostics and spatial overlap checks to flag unstable tracks (`C`, `H`) and likely duplicates (`B`, `D`)
 
 ### 2. Temperature Interpolation
 
-The temperature-analysis workflow focused on building spatial surfaces from point observations collected during the field study. The report positions interpolation as a way to estimate environmental variation across the study area rather than only at sampled locations.
+![IDW interpolation map](images/temperature-idw.png)
 
-Key technical elements:
+This workflow converted field temperature observations into continuous spatial surfaces for the Cass study area.
 
-- Spatial interpolation of field temperature observations
-- Comparative evaluation of interpolation algorithms
-- Map-based interpretation of resulting temperature surfaces
-- Error-aware discussion of interpolation choice
-
-Portfolio framing:
-
-This component shows practical environmental surface modeling within a field setting, where sparse observations need to be turned into continuous spatial estimates that are interpretable and mappable.
+- Compared `Natural Neighbor` and `IDW` interpolation using map interpretation and leave-one-out cross-validation
+- Configured `IDW` with `power = 2` and a variable search radius to balance local detail and surface smoothness
+- Selected `IDW` because it achieved lower `MAE` and `RMSE` while providing full boundary coverage
 
 ### 3. Drone Imagery Classification
 
-The remote-sensing workflow focused on classifying drone imagery of the Cass field site into meaningful land-cover categories. The report compares supervised and unsupervised classification, pixel-based and object-based approaches, and explains why GEOBIA-style analysis is more appropriate for ultra-high-resolution drone imagery.
+![Cass landcover classification map](images/cass-landcover-classification.png)
 
-Key technical elements:
+This workflow classified drone imagery into interpretable land-cover classes across the field site.
 
-- High-resolution drone image interpretation
-- Comparison of supervised vs unsupervised classification logic
-- Comparison of pixel-based vs object-based image analysis
-- SVM-based supervised classification
-- Post-processing to correct obvious misclassifications
-
-Representative findings:
-
-- Drone imagery was treated as ultra-high-resolution spatial data suitable for object-based analysis
-- Pixel-based classification produced more fragmented output and visible salt-and-pepper noise
-- Object-based classification produced more spatially coherent land-cover patches
-- SVM was selected because it performs well with limited training samples and high-dimensional imagery
-- Post-processing improved visible misclassification issues such as confusion between houses, grassland, roads, bare land, and shadows
+- Compared pixel-based and object-based approaches on ultra-high-resolution imagery
+- Chose supervised `SVM` classification because the dataset was small and spectrally rich
+- Applied post-processing to improve visible confusion between houses, grassland, roads, bare land, and shadows
 
 ## Example Outputs & Insights
 
