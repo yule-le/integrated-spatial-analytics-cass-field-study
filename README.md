@@ -51,11 +51,11 @@ This workflow classified drone imagery into interpretable land-cover classes acr
 
 ![GPS trajectories colored by time delta](images/gps-time-delta-trajectories.png)
 
-### What It Shows
+**What It Shows**
 
 A figure from the report showing how time delta changes the apparent geometry of the routes. High time-delta trajectories appear more linear and fragmented, while lower-interval tracks preserve more route detail.
 
-### Key Insight
+**Key Insight**
 
 Movement data quality varied substantially by device and logging interval, so timing diagnostics and duplicate-track screening were necessary before interpreting route behavior. The clearest issues were unstable time deltas in trajectories `C` and `H`, and near-duplicate paths in trajectories `B` and `D`.
 
@@ -65,11 +65,11 @@ Movement data quality varied substantially by device and logging interval, so ti
 
 ![IDW interpolation map](images/temperature-idw.png)
 
-### What It Shows
+**What It Shows**
 
 The two interpolation maps produced from field temperature observations. The report compared `Natural Neighbor` against `IDW (power = 2)` using both map interpretation and leave-one-out cross-validation.
 
-### Key Insight
+**Key Insight**
 
 Interpolation choice materially changed the surface behavior. `IDW` outperformed `Natural Neighbor` in both `MAE` (`1.9700` vs `2.2938`) and `RMSE` (`2.7985` vs `3.3703`), while also supporting full boundary coverage beyond the convex hull of sample points.
 
@@ -77,11 +77,11 @@ Interpolation choice materially changed the surface behavior. `IDW` outperformed
 
 ![Cass landcover classification map](images/cass-landcover-classification.png)
 
-### What It Shows
+**What It Shows**
 
 The final land-cover classification map derived from the Cass drone image, showing built-up areas, roads, forest, grassland, and water across the study extent.
 
-### Key Insight
+**Key Insight**
 
 For ultra-high-resolution imagery, object-based classification produced more spatially coherent land-cover patches than pixel-based classification. The final workflow used supervised `SVM` classification because the dataset was small and spectrally rich, and then applied post-processing to correct visible spectral confusions.
 
