@@ -23,8 +23,6 @@ Field investigations often collect multiple spatial data types that are useful o
 
 ### 1. GPS Trajectory Analysis
 
-![GPS trajectories colored by time delta](images/gps-time-delta-workflow.png)
-
 This workflow used GPX tracks from the Cass field trip to evaluate route quality before interpretation.
 
 - Processed `10` trajectories for timing, distance, elevation, and stop summaries
@@ -33,8 +31,6 @@ This workflow used GPX tracks from the Cass field trip to evaluate route quality
 
 ### 2. Temperature Interpolation
 
-![IDW interpolation map](images/temperature-idw.png)
-
 This workflow converted field temperature observations into continuous spatial surfaces for the Cass study area.
 
 - Compared `Natural Neighbor` and `IDW` interpolation using map interpretation and leave-one-out cross-validation
@@ -42,8 +38,6 @@ This workflow converted field temperature observations into continuous spatial s
 - Selected `IDW` because it achieved lower `MAE` and `RMSE` while providing full boundary coverage
 
 ### 3. Drone Imagery Classification
-
-![Cass landcover classification map](images/cass-landcover-classification.png)
 
 This workflow classified drone imagery into interpretable land-cover classes across the field site.
 
