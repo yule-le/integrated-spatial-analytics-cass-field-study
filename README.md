@@ -83,11 +83,11 @@ Representative findings:
 
 ### GPS Trajectory Quality and Route Consistency
 
-![GPS trajectory workflow summary](images/gps-trajectory-analysis.svg)
+![GPS trajectories colored by time delta](images/gps-time-delta-trajectories.png)
 
 ### What It Shows
 
-A cleaned summary of the movement-analysis workflow, including route scale, stop detection, elevation extraction, and the two main quality-control findings from the GPX data.
+A figure from the report showing how time delta changes the apparent geometry of the routes. High time-delta trajectories appear more linear and fragmented, while lower-interval tracks preserve more route detail.
 
 ### Key Insight
 
@@ -95,27 +95,29 @@ Movement data quality varied substantially by device and logging interval, so ti
 
 ### Soil Temperature Interpolation Comparison
 
-![Temperature interpolation comparison](images/temperature-interpolation-comparison.svg)
+![Natural Neighbor interpolation map](images/temperature-natural-neighbor.png)
+
+![IDW interpolation map](images/temperature-idw.png)
 
 ### What It Shows
 
-A side-by-side comparison of the two interpolation methods used to generate continuous temperature surfaces from field observations, including the quantitative validation metrics used to select the stronger method.
+The two interpolation maps produced from field temperature observations. The report compared `Natural Neighbor` against `IDW (power = 2)` using both map interpretation and leave-one-out cross-validation.
 
 ### Key Insight
 
-Interpolation choice materially changed the surface behavior. `IDW` outperformed `Natural Neighbor` in both `MAE` and `RMSE`, while also supporting full boundary coverage beyond the convex hull of sample points.
+Interpolation choice materially changed the surface behavior. `IDW` outperformed `Natural Neighbor` in both `MAE` (`1.9700` vs `2.2938`) and `RMSE` (`2.7985` vs `3.3703`), while also supporting full boundary coverage beyond the convex hull of sample points.
 
 ### Drone Imagery Classification Workflow
 
-![Drone imagery classification workflow](images/drone-classification-workflow.svg)
+![Cass landcover classification map](images/cass-landcover-classification.png)
 
 ### What It Shows
 
-A summary of the remote-sensing workflow from high-resolution drone imagery through method comparison, classifier selection, and post-processing of obvious spectral misclassifications.
+The final land-cover classification map derived from the Cass drone image, showing built-up areas, roads, forest, grassland, and water across the study extent.
 
 ### Key Insight
 
-For ultra-high-resolution imagery, object-based classification produced more spatially coherent land-cover patches than pixel-based classification. The final workflow used supervised `SVM` classification because the dataset was small and spectrally rich.
+For ultra-high-resolution imagery, object-based classification produced more spatially coherent land-cover patches than pixel-based classification. The final workflow used supervised `SVM` classification because the dataset was small and spectrally rich, and then applied post-processing to correct visible spectral confusions.
 
 ## Workflow
 
